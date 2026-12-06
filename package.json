@@ -1,0 +1,14 @@
+{
+  "name": "prana",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev --workspace @prana/api\" \"npm:dev --workspace @prana/web\"",
+    "build": "npm run build --workspace @prana/web",
+    "start": "npm run start --workspace @prana/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
